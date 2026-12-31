@@ -1,18 +1,80 @@
-# Starward Mandate — Milestone 1B
+<p align="center">
+  <img src="docs/logo.png" alt="Starward Mandate logo" width="100" />
+</p>
 
-Original, deterministic vanilla-JavaScript space strategy engine. This initial public development snapshot contains the locally tested
-Milestone 1B engine. It is not a synchronized export of a running server
-or a finished playable game.
+<h1 align="center">Starward Mandate</h1>
+<p align="center"><strong>Your galaxy. Your strategy. An original space-strategy game in development.</strong></p>
+<p align="center">
+  <a href="https://github.com/bartzjosh/Starward-Mandate/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/bartzjosh/Starward-Mandate?include_prereleases&amp;label=release"></a>
+  <img alt="Alpha engine" src="https://img.shields.io/badge/status-engine%20alpha-E8AE59">
+  <img alt="Node.js 22 recommended" src="https://img.shields.io/badge/Node.js-22%2B-339933">
+  <img alt="Dependency free" src="https://img.shields.io/badge/engine-vanilla%20JavaScript-F7DF1E">
+  <img alt="16 local tests passed in milestone 1B" src="https://img.shields.io/badge/milestone%201B-16%20local%20tests-43B9A9">
+</p>
 
-## Implemented
-- Players and owned planets; each tick produces one alloy, energy and science
-  up to the planet's storage limit (1,000 by default).
-- Configurable tick interval, separate from simulation logic.
-- Deterministic per-planet construction queues with single active order, FIFO
-  progression, immediate resource reservation, capacity checks, and completed
-  scouts in the owning player's idle fleet list.
-- An engine API suitable for a later browser UI and computer players. It does
-  not use time, randomness, external services or dependencies.
+## What is Starward Mandate?
+
+Starward Mandate is an original space strategy game in development, with a vision of exploration, economic decisions, diplomacy and competing civilizations. Its simulation is designed to remain deterministic and independent of a graphical interface or optional computer-player models.
+
+**Current status:** the public alpha contains the locally tested Milestone 1B engine. It is not a finished playable game, synchronized server export or live account system. The interface concepts show the intended direction, not implemented multiplayer features.
+
+## Highlights
+
+| Feature | Current scope |
+| --- | --- |
+| Simulation ticks | Implemented — deterministic resource production and configurable tick interval |
+| Economy | Implemented — alloys, energy and science, with per-planet storage limits |
+| Construction | Implemented — reserved costs, ownership checks, capacity, FIFO progression and scout completion |
+| Fleet foundation | Implemented — completed scout records in the owner's idle fleet list |
+| Engine verification | Implemented — 16 local tests, including invalid orders and deterministic accelerated simulation |
+| Galaxy command | Planned — map, colonies, fleet movement, research and guided onboarding |
+| Rivals and trade | Planned — adjustable computer competitors, diplomacy, markets and optional asynchronous local AI |
+| Online gameplay | Planned — server authority, HTTPS, account protection, moderation, status and administrative tools |
+
+## Screenshots — design concepts
+
+These are actual browser captures of the original **interactive offline design previews**. Fictional values illustrate the intended user experience. They are not screenshots of a running production game, connected AI competitors, or real accounts.
+
+| Galaxy command | Round configuration |
+| --- | --- |
+| [![Galaxy command](docs/screenshots/galaxy-command.jpg)](docs/screenshots/galaxy-command.jpg) | [![Round configuration](docs/screenshots/round-setup.jpg)](docs/screenshots/round-setup.jpg) |
+| Proposed map, colony orders, construction and exchange interface. | Proposed competitor roster, difficulty and strategy settings. |
+
+| Simulation lab | Account creation |
+| --- | --- |
+| [![Simulation lab](docs/screenshots/simulation-lab.jpg)](docs/screenshots/simulation-lab.jpg) | [![Account creation](docs/screenshots/signup.jpg)](docs/screenshots/signup.jpg) |
+| Simplified standalone demonstration of reproducible test rounds, not engine balance evidence. | Proposed HTTPS-first onboarding; no real account is created. |
+
+Browse the [original screenshot files](docs/screenshots/) and [offline design previews](#documentation).
+
+## Quick start — engine development
+
+Requires Node.js 22 or later (recommended) with the built-in test runner. No package installation, database, model or external service is required.
+
+```bash
+git clone https://github.com/bartzjosh/Starward-Mandate.git
+cd Starward-Mandate
+node --check src/engine.js
+npm test
+```
+
+To explore the interface concepts, open `docs/command-center.html`, `docs/design-preview.html`, or `docs/simulation-lab.html` locally in your browser. There is no playable server to start in this version.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Game Engine"] --> T["Deterministic ticks"]
+    T --> R["Resources and storage caps"]
+    T --> Q["Per-planet FIFO construction"]
+    Q --> F["Completed scout / idle fleet"]
+    R --> E["Engine test suite"]
+    F --> E
+    A -. future .-> UI["Browser command interface"]
+    A -. future .-> AI["Optional computer competitors"]
+```
+
+The current engine is dependency-free. GUI, multiplayer persistence and optional AI are planned layers; normal game ticks should not depend on model inference.
 
 ## Scout construction rules (initial prototype balance)
 
@@ -84,13 +146,18 @@ safe snapshots, tick interval changes and seeded accelerated simulations.
   Existing resource-production behavior and the package/test runner are retained.
 - **Milestone 1:** Initial player, planet, production and tick engine.
 
-## Design previews
 
-Open the following offline HTML files locally in a browser. They are original interactive design concepts with demonstration data, not live game screens or a production account system.
+## Documentation
 
-- [Command center](docs/command-center.html)
-- [Account and game interface concepts](docs/design-preview.html)
-- [Simulation lab concept](docs/simulation-lab.html)
+| Guide | Description |
+| --- | --- |
+| [Changelog](CHANGELOG.md) | Milestone changes and test notes |
+| [Roadmap](ROADMAP.md) | Planned features and release priorities |
+| [Command center](docs/command-center.html) | Offline galaxy command concept |
+| [Round setup and account concepts](docs/design-preview.html) | Offline interactive design exploration |
+| [Simulation lab](docs/simulation-lab.html) | Standalone seeded mathematical demo, not a live game or LLM run |
+| [Engine source](src/engine.js) | Annotated deterministic simulation and construction API |
+| [Engine tests](tests/engine.test.js) | Automated local verification |
 
 ## Future work
 
@@ -105,4 +172,14 @@ Open the following offline HTML files locally in a browser. They are original in
 The values in this milestone are provisional design choices, not final balance.
 This is the local engine foundation, not the complete playable game.
 
-See [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md) for public development notes.
+
+## Releases
+
+- [v0.1.0-alpha.1 — Milestone 1B engine snapshot](https://github.com/bartzjosh/Starward-Mandate/releases/tag/v0.1.0-alpha.1)
+- [Full changelog](CHANGELOG.md) and [development roadmap](ROADMAP.md)
+
+## Feedback and security
+
+Share feedback and reproducible engine issues via [GitHub Issues](https://github.com/bartzjosh/Starward-Mandate/issues). Keep private logs, accounts, credentials and deployment details out of reports. Security and load testing are planned for the future server implementation.
+
+A license has not yet been specified; public visibility is not a grant of reuse rights.
