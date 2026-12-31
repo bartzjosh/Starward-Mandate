@@ -1,0 +1,10 @@
+{
+  "name": "starward-mandate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Original deterministic space strategy engine \u2014 development snapshot",
+  "scripts": {
+    "test": "node --test"
+  }
+}
